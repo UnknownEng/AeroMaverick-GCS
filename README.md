@@ -19,6 +19,24 @@ AeroMaverick GCS is a professional ground control station for **PX4** and **Ardu
 combines the depth of Mission Planner with the simplicity of QGroundControl. It connects **directly over MAVLink** or
 **through MAVROS (ROS 1 and ROS 2)**, and the same engine runs on **Windows** and **Android**.
 
+## Coming in 1.2: aeroplanes and VTOL
+
+> In testing – not in the current download (1.1.1) yet.
+
+Full support for **fixed-wing aeroplanes** and **VTOLs** (QuadPlane, tiltrotor, tailsitter) on ArduPilot and PX4:
+
+* **Fly:** airspeed HUD with wind arrow, VTOL state and a **LOW AIRSPEED / OVERSPEED** warning; aeroplane telemetry
+  tiles; **Go around**, **Loiter here** with your own radius and direction, **VTOL RTL**; **Land** flies a proper
+  landing approach; airspeed changes with stall protection.
+* **Plan:** one-click **plane take-off into the wind** and **landing pattern** (approach, loiter down, land – with the
+  glide slope shown); survey lanes spaced for the turn radius; a live **mission check** that warns about missions an
+  aeroplane cannot fly (too steep, too tight, no landing, below stall speed, outside the fence).
+* **Setup:** a **configuration check** that finds risky settings and fixes them in one click, an **aircraft layout**
+  picker (conventional, flying wing, V-tail, twin motor), a new **Tuning** tab with AutoTune, and a **preflight
+  checklist** for every vehicle type.
+
+Details are in the [user guide](docs/USER_GUIDE.md#8-aeroplanes-and-vtol-new-in-12).
+
 ## What's new in 1.1
 
 <p align="center"><a href="https://github.com/UnknownEng/AeroMaverick-GCS/releases/download/v1.1.0/AeroMaverick-GCS-1.1-Whats-New-4K.mp4"><img src="media/whats-new-1.1.jpg" alt="Watch: What's new in AeroMaverick GCS 1.1 (4K video)" width="80%"></a></p>

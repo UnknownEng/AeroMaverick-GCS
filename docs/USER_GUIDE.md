@@ -157,7 +157,67 @@ The Setup screen has more tabs:
 
   The board ID is checked before anything is erased, and the result is verified.
 
-## 8. Analyze
+## 8. Aeroplanes and VTOL (new in 1.2)
+
+> These features come with **version 1.2**. Version 1.1.1 (the current download) does not have them yet.
+
+Everything below works for **ArduPlane** (including QuadPlane, tiltrotor and tailsitter VTOLs) and for **PX4**
+fixed-wing and VTOL aircraft. The app recognises the aircraft by itself; a QuadPlane that reports itself as a plain
+plane is recognised as a VTOL from `Q_ENABLE = 1`.
+
+**Fly**
+
+* The HUD shows **airspeed** (ground speed underneath, target airspeed above), a **wind arrow**, the **VTOL state**
+  (hover / forward / transitioning) and a flashing **LOW AIRSPEED** or **OVERSPEED** warning.
+* The telemetry tiles change to aeroplane values: airspeed, ground speed, wind, distance to the next point,
+  cross-track error, altitude error.
+* The map shows where the autopilot is steering to and the **loiter circle** it is flying.
+* **Go around** aborts a landing and climbs away. A VTOL that is landing vertically stops and holds instead.
+* **Loiter here** circles the current position. Right-click the map for **Loiter (circle) here…** with your own
+  radius (a negative radius = counter-clockwise) and altitude. *Go to here* also ends in a circle, because an
+  aeroplane cannot stop.
+* **Set airspeed** changes the flying speed. Values below the aircraft's minimum airspeed are refused (stall
+  protection).
+* **Land** flies the mission's **landing pattern** (see Plan). Without one, ArduPlane uses AUTOLAND (or returns
+  home) and PX4 uses its Land mode. A VTOL lands vertically.
+* **VTOL RTL** returns home and lands vertically (ArduPlane QRTL, PX4 Return).
+* **Start Mission** arms an ArduPlane in AUTO, so it starts with the mission's take-off (it also waits for a hand or
+  catapult launch if the aircraft is set up for one).
+* **✓ Checklist** opens the preflight checklist: GPS, battery, home, parameters, RC, mission, airspeed sensor, wind,
+  configuration check, plus the items to check by hand for your vehicle type. It works for every vehicle type.
+
+**Plan**
+
+* **+ Plane takeoff** adds a take-off (12° climb pitch) and a climb-out waypoint, pointing **into the wind** when the
+  aircraft reports the wind.
+* **+ Landing pattern** (or the **Landing** tool): click where the aircraft should touch down, then set the land
+  heading (**Into wind** fills it in), approach distance, approach altitude and loiter radius / direction. The app
+  shows the glide slope and draws the pattern. **Add landing pattern** adds *Landing start* (DO_LAND_START),
+  *Loiter to altitude* and *Land* (or *VTOL land* when "Land vertically" is ticked). The Land button and RTL use it.
+* **Survey** areas are flown with the lanes far enough apart for the aircraft's turn radius.
+* The **mission check** under the statistics line warns, while you plan, about: no take-off, a landing without a
+  landing pattern, climbs or descents the aircraft cannot fly, a landing that is too steep (more than about 8°),
+  turns and loiter circles that are too tight, an airspeed below the stall limit, waypoints outside the geofence and
+  items after the landing that would never be flown.
+* Loiter circles and the final approach are drawn on the map, and the time estimate uses the cruise airspeed.
+
+**Setup**
+
+* **Airframe › Configuration check** lists risky settings with a **Fix** button, for example airspeeds in the wrong
+  order or too close to the stall speed, an airspeed sensor that is fitted but not used, no RC failsafe, no VTOL assist
+  (`Q_ASSIST_SPEED`), no transition timeout (`Q_TRANS_FAIL`, `VT_TRANS_TIMEOUT`), or a PX4 transition airspeed below
+  the minimum airspeed. A fix is only staged: press **Write changes** to send it.
+* **Airframe › Aircraft layout** (ArduPlane): pick *Conventional*, *Flying wing*, *V-tail* or *Twin motor* and the
+  outputs are set for you. Then check every surface direction on the **Outputs** tab.
+* More setting cards: flying-wing mixing, stall prevention, tilt-rotor, tailsitter, PX4 control surfaces and tilt
+  servos.
+* **Tuning** tab: the roll, pitch, yaw, speed/height (TECS) and navigation gains of your aircraft (plus the hover gains
+  of a VTOL, and the copter gains for multicopters), with **Start AutoTune** / **Stop**.
+
+**Scripts**: `vehicle.loiter(lat, lon, alt, radius, ccw)`, `vehicle.go_around()`, `vehicle.transition("fw"|"mc")`,
+`vehicle.vtol_rtl()`, and `vehicle.set_speed()` sets the airspeed on an aeroplane.
+
+## 9. Analyze
 
 * **Live messages & inspector**: every status text from the vehicle, colour-coded by severity, and every MAVLink
   message type with its live rate (click one to see its fields).
@@ -176,7 +236,7 @@ The Setup screen has more tabs:
     mode changes, red lines errors. **CSV** exports the plotted data. **Parameters** saves the parameters stored in
     the log.
 
-## 9. Scripts
+## 10. Scripts
 
 **GCS Python** scripts run in the app and control the connected vehicle. Write one in the editor (or **Open file…**,
 or start from an example) and press **▶ Run**. Output appears below. **■ Stop** interrupts a script at any time,
@@ -206,7 +266,7 @@ Scripts are saved in `Documents\AeroMaverick\scripts`.
 shows the autopilot's messages. Lua errors are shown with their line. The list shows the scripts on the SD card
 (view, delete) and the examples. Lua needs `SCR_ENABLE = 1` and a reboot; the app offers to set it.
 
-## 10. Swarm (Enterprise)
+## 11. Swarm (Enterprise)
 
 The **Swarm** screen shows every connected vehicle on one map. Tick the vehicles to use.
 
@@ -227,7 +287,7 @@ The **Swarm** screen shows every connected vehicle on one map. Tick the vehicles
 * ROS swarms: connect each vehicle's MAVROS namespace (`/uav1/mavros`, `/uav2/mavros` …) through rosbridge as an extra
   vehicle.
 
-## 11. Updates
+## 12. Updates
 
 From version 1.0.1 AeroMaverick updates itself. It checks for a newer release a few seconds after it starts and every
 6 hours while it runs (when the device is online). If there is one, an **Update to vX.Y.Z** button appears in the top
@@ -249,7 +309,7 @@ The check reads only the public release page; nothing about you, your licence or
 folder is not writable (for example under `Program Files`), the button opens the download page instead. Version 1.0.0
 has no update check, so 1.0.0 users install 1.0.1 by hand once.
 
-## 12. Troubleshooting
+## 13. Troubleshooting
 
 | Problem | Fix |
 |---|---|
