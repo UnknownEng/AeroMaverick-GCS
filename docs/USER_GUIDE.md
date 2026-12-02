@@ -159,7 +159,7 @@ The Setup screen has more tabs:
 
 ## 8. Aeroplanes and VTOL (new in 1.2)
 
-> These features come with **version 1.2**. Version 1.1.1 (the current download) does not have them yet.
+> New in **version 1.2** – out now for Windows; the Android 1.2 app follows shortly.
 
 Everything below works for **ArduPlane** (including QuadPlane, tiltrotor and tailsitter VTOLs) and for **PX4**
 fixed-wing and VTOL aircraft. The app recognises the aircraft by itself; a QuadPlane that reports itself as a plain
