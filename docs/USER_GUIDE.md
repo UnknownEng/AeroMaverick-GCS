@@ -10,7 +10,7 @@
 3. Run `AeroMaverick GCS.exe`. No installation or admin rights are needed.
 
 **Android 8.0+ (64-bit)**
-1. Download `AeroMaverick-GCS-1.0.1.apk` on the phone, or copy it over.
+1. Download `AeroMaverick-GCS-1.2.0.apk` on the phone, or copy it over.
 2. Tap it and allow *Install unknown apps* when asked.
 3. Open **AeroMaverick GCS**. The first start can take up to 30 seconds.
 
@@ -159,7 +159,7 @@ The Setup screen has more tabs:
 
 ## 8. Aeroplanes and VTOL (new in 1.2)
 
-> New in **version 1.2** – out now for Windows; the Android 1.2 app follows shortly.
+> New in **version 1.2** (Windows and Android).
 
 Everything below works for **ArduPlane** (including QuadPlane, tiltrotor and tailsitter VTOLs) and for **PX4**
 fixed-wing and VTOL aircraft. The app recognises the aircraft by itself; a QuadPlane that reports itself as a plain

@@ -21,7 +21,9 @@ combines the depth of Mission Planner with the simplicity of QGroundControl. It 
 
 ## What's new in 1.2: aeroplanes and VTOL
 
-> **Windows: out now** ([release 1.2.0](https://github.com/UnknownEng/AeroMaverick-GCS/releases/tag/v1.2.0)). **Android:** the 1.2 APK follows shortly – use 1.1.1 until then.
+> **Out now for Windows and Android** – [release 1.2.0](https://github.com/UnknownEng/AeroMaverick-GCS/releases/tag/v1.2.0).
+> **Coming from 1.1.1?** 1.2 uses a new licence key: send your Machine ID for a free replacement licence. On Android,
+> uninstall 1.1.1 before installing 1.2. Details are in the release notes.
 
 Full support for **fixed-wing aeroplanes** and **VTOLs** (QuadPlane, tiltrotor, tailsitter) on ArduPilot and PX4:
 
@@ -87,7 +89,7 @@ Go to **[Releases](https://github.com/UnknownEng/AeroMaverick-GCS/releases/lates
 | File | Platform |
 |---|---|
 | `AeroMaverick-GCS-Windows.zip` | Windows 10 / 11 (64-bit). Unzip it and run `AeroMaverick GCS.exe`. Nothing to install. |
-| `AeroMaverick-GCS-1.1.1.apk` | Android 8.0+ (64-bit phones / tablets), from the [1.1.1 release](https://github.com/UnknownEng/AeroMaverick-GCS/releases/tag/v1.1.1) until the 1.2 APK is out. Open it on the phone and allow "install unknown apps". |
+| `AeroMaverick-GCS-1.2.0.apk` | Android 8.0+ (64-bit phones / tablets). Open it on the phone and allow "install unknown apps". |
 | `SHA256SUMS.txt` | Checksums to verify your download |
 
 Then:
